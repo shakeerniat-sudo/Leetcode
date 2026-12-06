@@ -12,20 +12,15 @@
 class Solution {
 public:
     TreeNode* searchBST(TreeNode* root, int val) {
-        if(root==NULL){
-            return NULL;
-        }
         while(root!=NULL){
             if(val==root->val){
                 return root;
-            }
-            else if(val<root->val){
+            }else if(val<root->val){
                 root=root->left;
-            }
-            else{
+            }else{
                 root=root->right;
             }
         }
-        return root;
+        return NULL;
     }
 };
