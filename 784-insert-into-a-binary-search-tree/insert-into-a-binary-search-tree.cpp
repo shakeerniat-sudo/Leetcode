@@ -15,22 +15,10 @@ public:
         if(root==NULL){
             return new TreeNode(val);
         }
-        TreeNode* curr=root;
-        while(curr!=NULL){
-            if(val<curr->val){
-                if(curr->left==NULL){
-                    curr->left=new TreeNode(val);
-                    break;
-                }
-                curr=curr->left;
-                
-            }else{
-                if(curr->right==NULL){
-                    curr->right=new TreeNode(val);
-                    break;
-                }
-                curr=curr->right;
-            }
+        if(val<root->val){
+            root->left=insertIntoBST(root->left,val);
+        }else{
+            root->right=insertIntoBST(root->right,val);
         }
         return root;
     }
